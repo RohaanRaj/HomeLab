@@ -1,0 +1,21 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    user: 1000:100
+    volumes:
+      - path/to/config/local:/config
+      - path/to/cache/local:/cache
+      - type: bind
+        source: path/to/movie/folder
+        target: /media
+        read_only: true
+      - type: bind
+        source: path/to/anime/folder 
+        target: /media2
+        read_only: true
+    devices:
+      - /dev/dri:/dev/dri
+    restart: 'unless-stopped'
+    ports:
+      - 8096:8096

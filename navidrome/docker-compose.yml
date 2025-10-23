@@ -1,0 +1,16 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    user: 1000:100                   
+    ports:
+      - "4533:4533"                   
+    restart: unless-stopped
+    environment:
+      ND_ENABLETRANSCODINGCONFIG: "true"
+      ND_TRANSCODE_ENABLED: "true"          # enable transcoding
+      ND_TRANSCODE_FORMAT: "mp3"            # MP3 for remote clients
+      ND_TRANSCODE_BITRATE: "320k"          # target bitrate
+      ND_REVERSEPROXY_ENABLED: "true"
+    volumes:
+      - "path/local/appdata/navidrome:/data"
+      - "path/local/music:/music:ro"
